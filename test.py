@@ -19,24 +19,29 @@ class Marketplace:
         self.telephones = {}   
         self._next_id = 1
 
+    #ajouter un produit
     def ajouter(self, marque, modele, prix, stock=1):
         tel = Telephone(self._next_id, marque, modele, prix, stock)
         self.telephones[tel.id] = tel
         self._next_id += 1
         return tel
-
+    
+    #supprimer un produit
     def supprimer(self, id_):
         return self.telephones.pop(id_, None) is not None
-
+    
+    #modifier un produit
     def modifier_prix(self, id_, nouveau_prix):
         if id_ in self.telephones:
             self.telephones[id_].prix = nouveau_prix
             return True
         return False
-
+    
+    #lister les produits
     def lister(self):
         return list(self.telephones.values())
-
+    
+    #rechercher un produit
     def rechercher(self, mot_cle):
         mot_cle = mot_cle.lower()
         return [t for t in self.telephones.values()
