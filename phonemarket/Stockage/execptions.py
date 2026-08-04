@@ -1,5 +1,5 @@
 class PhoneMarketError(Exception):
-    """Erreur de base pour tout le domaine métier."""
+    """Erreur de base ."""
 
 class TelephoneIntrouvable(PhoneMarketError):
     def __init__(self, id_: int):
